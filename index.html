@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Spesial Untuk Iann</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 40px 30px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            animation: containerFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes containerFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+                box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            }
+
+            50% {
+                transform: translateY(-8px);
+                box-shadow: 0 35px 70px rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        .step {
+            display: none;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+
+        .step-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.3;
+            background: linear-gradient(45deg, #64748b, #94a3b8, #cbd5e1);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+                text-shadow: 0 0 20px rgba(148, 163, 184, 0.3);
+            }
+
+            50% {
+                background-position: 100% 50%;
+                text-shadow: 0 0 30px rgba(148, 163, 184, 0.5);
+            }
+        }
+
+        .step-text {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #cbd5e1;
+            animation: fadeSlideIn 1.2s ease-out;
+        }
+
+        @keyframes fadeSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .poem {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 20px 0;
+            border-left: 4px solid #64748b;
+            font-style: italic;
+            line-height: 1.8;
+            text-align: left;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #e2e8f0;
+            position: relative;
+            animation: poemAppear 1.5s ease-out;
+            box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.1);
+        }
+
+        @keyframes poemAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .poem::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 4rem;
+            color: rgba(148, 163, 184, 0.3);
+            font-family: serif;
+        }
+
+        .photo-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(51, 65, 85, 0.8));
+            border-radius: 50%;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(148, 163, 184, 0.4);
+            overflow: hidden;
+            position: relative;
+            animation: photoGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes photoGlow {
+
+            0%,
+            100% {
+                border-color: rgba(148, 163, 184, 0.4);
+                box-shadow: 0 0 20px rgba(148, 163, 184, 0.2);
+            }
+
+            50% {
+                border-color: rgba(148, 163, 184, 0.7);
+                box-shadow: 0 0 40px rgba(148, 163, 184, 0.4);
+            }
+        }
+
+        .photo-placeholder::after {
+            content: '📷';
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .photo-text {
+            color: #94a3b8;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+            color: #f8fafc;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            min-width: 130px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #334155 0%, #475569 100%);
+            border-color: rgba(148, 163, 184, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(148, 163, 184, 0.3);
+            color: #cbd5e1;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(51, 65, 85, 0.8);
+            border-color: rgba(148, 163, 184, 0.5);
+            color: #f1f5f9;
+        }
+
+        .choice-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .final-message {
+            font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, #64748b, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 30px 0;
+            text-shadow: none;
+        }
+
+        .heart {
+            color: #ef4444;
+            font-size: 1.8em;
+            animation: heartGlow 3s ease-in-out infinite;
+            margin: 0 10px;
+            display: inline-block;
+            filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.5));
+        }
+
+        @keyframes heartGlow {
+
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.5));
+            }
+
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.8));
+            }
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: #94a3b8;
+            border-radius: 50%;
+            animation: starTwinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.5);
+            }
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: floatUp 8s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) translateX(0px);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.7;
+            }
+
+            90% {
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translateY(-100px) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 30px 20px;
+            }
+
+            .choice-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 200px;
+                margin: 8px 0;
+            }
+
+            .photo-placeholder {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="stars" id="stars"></div>
+
+        <!-- Step 1 -->
+        <div class="step active" id="step1">
+            <h1 class="step-title">Hii kamuuu, iyaaa kamuuu <span class="heart">♥</span></h1>
+            <button class="btn" onclick="nextStep(2)">Next</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+            <h2 class="step-title">ini orangnyaa hehe</h2>
+            <div class="photo-placeholder">
+                <img src="img/foto.jpg" alt="Foto Spesial"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="photo-text" style="display: none;">Foto Spesial ✨</div>
+            </div>
+            <button class="btn" onclick="nextStep(3)">Next</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" id="step3">
+            <h2 class="step-title">Kamuu kangenn aku yaa?</h2>
+            <div class="choice-buttons">
+                <button class="btn" onclick="handleMissChoice('yes')">Iya</button>
+                <button class="btn btn-secondary" onclick="handleMissChoice('no')">Tidak</button>
+            </div>
+        </div>
+
+        <!-- Step 3a (Tidak kangen) -->
+        <div class="step" id="step3a">
+            <div class="step-text">yaaa ga kangenn yaaa, padahal aku kangeenn :(</div>
+            <button class="btn" onclick="nextStep(1)">Mulai Lagi</button>
+        </div>
+
+        <!-- Step 3b (Iya kangen) -->
+        <div class="step" id="step3b">
+            <div class="step-text">aku jugaa kangenn kamu kok, maaf yaa aku ambil keputusan inii. kamuu jangann sediihh
+                yaa, tenanggg ini sementaraa ajaa kokk</div>
+            <button class="btn" onclick="nextStep(4)">Next</button>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" id="step4">
+            <h2 class="step-title">ouh iyaa, aku ada puisi buat kamu, kamu mau atau tidak?</h2>
+            <div class="choice-buttons">
+                <button class="btn" onclick="handlePoemChoice('yes')">Mau</button>
+                <button class="btn btn-secondary" onclick="handlePoemChoice('no')">Tidak</button>
+            </div>
+        </div>
+
+        <!-- Step 4a (Tidak mau puisi) -->
+        <div class="step" id="step4a">
+            <div class="step-text">yaaa tidak mauuu, yasudaa deehh :(</div>
+            <button class="btn" onclick="nextStep(1)">Mulai Lagi</button>
+        </div>
+
+        <!-- Step 4b (Mau puisi) -->
+        <div class="step" id="step4b">
+            <div class="poem">
+                ada jarak yang kita tidak pinta, bukan dingin, bukan lupa<br>
+                hanya keadaan yang mengajarkan bahwa rindu kadang harus menunggu.<br><br>
+                aku kangen kamu, seperti malam kangen cahaya bulan.<br>
+                dan kamu pun kangen aku, seperti hujan menunggu tanah untuk pulang.<br><br>
+                kita sama sama menahan, bukan karena tidak mau bertemu,<br>
+                tapi karena percaya, yang menunggu dengan sabar<br>
+                akan bertemu dengan lebih hangat.<br><br>
+                jadi biarlah waktu jadi jembatan,<br>
+                biarlah keadaan jadi ujian.<br>
+                selama rasa ini saling menemukan,<br>
+                aku dan kamu akan tetap dekat,<br>
+                meski jauh menahan rindu.
+            </div>
+            <button class="btn" onclick="nextStep(5)">Next</button>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step" id="step5">
+            <h2 class="step-title">ouh iya aku mau kasih kamu informasi lagi hehe, mau atau ngga?</h2>
+            <div class="choice-buttons">
+                <button class="btn" onclick="handleInfoChoice('yes')">mauu</button>
+                <button class="btn btn-secondary" onclick="handleInfoChoice('no')">nggaa</button>
+            </div>
+        </div>
+
+        <!-- Step 5a (Tidak mau info) -->
+        <div class="step" id="step5a">
+            <div class="step-text">hehe yasudaa kalau tidak mauu, selamat bobo yaaa, good night andd sleep well maniiss
+                <span class="heart">♥</span>
+            </div>
+            <button class="btn" onclick="nextStep(1)">Mulai Lagi</button>
+        </div>
+
+        <!-- Step 5b (Mau info) -->
+        <div class="step" id="step5b">
+            <div class="step-text">aku hari senin ingin turun aksi ke jakarta, doain aku yaa semoga aman sampai
+                selelsaii hehe.</div>
+            <button class="btn" onclick="nextStep(6)">Next</button>
+        </div>
+
+        <!-- Step 6 - Final -->
+        <div class="step" id="step6">
+            <div class="final-message">
+                sekali lagiii i miss u.
+                <br>
+                <br>
+                <br>
+                <h6>
+                    dari manusia jahat yang berusaha baik hehe
+                </h6>
+                <span class="heart">♥</span>
+            </div>
+            <button class="btn" onclick="nextStep(1)" style="margin-top: 30px;">Baca Lagi</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function createFloatingEmojis() {
+            const emojis = ['⭐', '✨', '💫', '🌙'];
+
+            setInterval(() => {
+                const emoji = document.createElement('div');
+                emoji.className = 'floating-emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 90 + 5 + '%';
+                emoji.style.animationDuration = (Math.random() * 3 + 6) + 's';
+                document.body.appendChild(emoji);
+
+                setTimeout(() => {
+                    if (emoji.parentNode) {
+                        emoji.remove();
+                    }
+                }, 8000);
+            }, 4000);
+        }
+
+        function hideCurrentStep() {
+            const current = document.getElementById(`step${currentStep}`);
+            if (current) {
+                current.style.animation = 'fadeOut 0.5s ease-out forwards';
+                setTimeout(() => {
+                    current.classList.remove('active');
+                    current.style.animation = '';
+                }, 500);
+            }
+        }
+
+        function showStep(stepNumber) {
+            setTimeout(() => {
+                const step = document.getElementById(`step${stepNumber}`);
+                if (step) {
+                    step.classList.add('active');
+                    currentStep = stepNumber;
+                }
+            }, 600);
+        }
+
+        function nextStep(stepNumber) {
+            hideCurrentStep();
+            showStep(stepNumber);
+        }
+
+        function handleMissChoice(choice) {
+            hideCurrentStep();
+            if (choice === 'yes') {
+                showStep('3b');
+            } else {
+                showStep('3a');
+            }
+        }
+
+        function handlePoemChoice(choice) {
+            hideCurrentStep();
+            if (choice === 'yes') {
+                showStep('4b');
+            } else {
+                showStep('4a');
+            }
+        }
+
+        function handleInfoChoice(choice) {
+            hideCurrentStep();
+            if (choice === 'yes') {
+                showStep('5b');
+            } else {
+                showStep('5a');
+            }
+        }
+
+        // Initialize animations when page loads
+        window.onload = function () {
+            createStars();
+            createFloatingEmojis();
+        };
+    </script>
+</body>
+
+</html>
